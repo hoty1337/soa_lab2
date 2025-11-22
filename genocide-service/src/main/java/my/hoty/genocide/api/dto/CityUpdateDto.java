@@ -1,0 +1,20 @@
+package my.hoty.genocide.api.dto;
+
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+public record CityUpdateDto(
+        @NotBlank String name,
+        @Valid @NotNull CoordinatesDto coordinates,
+        @Min(1) float area,
+        @Min(0) long population,
+        Double metersAboveSeaLevel,
+        @Min(1) @Max(100000) long telephoneCode,
+        Float agglomeration,
+        @NotNull Government government,
+        @Valid @NotNull HumanDto governor
+) {}
