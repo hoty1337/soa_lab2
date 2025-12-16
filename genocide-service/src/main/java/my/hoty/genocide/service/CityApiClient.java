@@ -1,6 +1,5 @@
 package my.hoty.genocide.service;
 
-import my.hoty.genocide.api.dto.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Component;

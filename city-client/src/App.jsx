@@ -6,7 +6,7 @@ import {
     Tabs,
     Tab,
     Container,
-    CssBaseline,
+    CssBaseline, Box,
 } from '@mui/material';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CitiesPage from './components/cities/CitiesPage';
@@ -20,7 +20,7 @@ function App() {
     return (
         <ThemeProvider theme={theme}>
             <CssBaseline />
-            <AppBar position="static">
+            <AppBar>
                 <Toolbar>
                     <Typography variant="h6">
                         SOA Lab 2 - Client App
@@ -38,10 +38,11 @@ function App() {
                 </Tabs>
             </AppBar>
 
-            <Container sx={{ mt: 4, mb: 4 }}>
+            <Box sx={{ mt: 4, mb: 4, px: 2 }}>
                 {tab === 0 && <CitiesPage />}
                 {tab === 1 && <GenocidePage />}
-            </Container>
+            </Box>
+
         </ThemeProvider>
     );
 }

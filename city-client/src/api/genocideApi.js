@@ -1,4 +1,4 @@
-const GENOCIDE_BASE = 'https://localhost:2333/genocide-service';
+const GENOCIDE_BASE = 'https://localhost:1338/genocide-web';
 
 async function request(method, url, body) {
     const options = {

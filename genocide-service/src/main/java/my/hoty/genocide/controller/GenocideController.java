@@ -1,6 +1,5 @@
 package my.hoty.genocide.controller;
 
-import my.hoty.genocide.api.dto.*;
 import my.hoty.genocide.service.CityApiClient;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
@@ -31,6 +30,9 @@ public class GenocideController {
     @PostMapping("/deport/{fromId}/{toId}")
     public ResponseEntity<?> deport(@PathVariable("fromId") Long fromId,
                                     @PathVariable("toId")   Long toId) {
+        if (fromId.compareTo(toId) == 0) {
+            throw new IllegalArgumentException("fromId and toId cannot be the same");
+        }
         CityDto from = api.get(fromId);
         CityDto to   = api.get(toId);
 

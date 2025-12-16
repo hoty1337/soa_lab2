@@ -25,7 +25,7 @@ public class RestClientConfig {
 
         KeyStore trustStore = KeyStore.getInstance("PKCS12");
         try (InputStream is = new FileInputStream(
-                "/home/studs/s335154/soa_lab2/certs/genocide.truststore"
+                "/root/soa_lab2/certs/genocide.truststore"
         )) {
             trustStore.load(is, password);
         }

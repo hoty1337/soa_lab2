@@ -1,4 +1,4 @@
-const CITIES_BASE = 'https://localhost:1333/cities-service'; // при необходимости поменяй URL
+const CITIES_BASE = 'https://localhost:1337/cities-service';
 
 async function request(method, url, body) {
     const options = {

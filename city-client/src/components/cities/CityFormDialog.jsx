@@ -16,6 +16,13 @@ export const GOVERNMENTS = [
     'OLIGARCHY'
 ];
 
+export const GOVERNMENTS_FILTER = [
+    'IDEOCRACY',
+    'KRITARCHY',
+    'OLIGARCHY',
+    ''
+];
+
 export const emptyCityForm = {
     id: null,
     name: '',

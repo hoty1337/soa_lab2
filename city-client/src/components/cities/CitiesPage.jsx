@@ -22,6 +22,13 @@ export default function CitiesPage() {
         name: '',
         popMin: '',
         popMax: '',
+        government: '',
+        areaMin: '',
+        areaMax: '',
+        metersAboveSeaLevelMin: '',
+        metersAboveSeaLevelMax: '',
+        agglomerationMin: '',
+        agglomerationMax: '',
     });
 
     const [loading, setLoading] = useState(false);
@@ -103,6 +110,33 @@ export default function CitiesPage() {
         if (filters.popMax) {
             f.population = f.population || {};
             f.population.lte = Number(filters.popMax);
+        }
+        if (filters.government) {
+            f.government = { contains: filters.government };
+        }
+        if (filters.areaMin) {
+            f.area = f.area || {};
+            f.area.gte = Number(filters.areaMin);
+        }
+        if (filters.areaMax) {
+            f.area = f.area || {};
+            f.area.lte = Number(filters.areaMax);
+        }
+        if (filters.metersAboveSeaLevelMin) {
+            f.metersAboveSeaLevel = f.metersAboveSeaLevel || {};
+            f.metersAboveSeaLevel.gte = Number(filters.metersAboveSeaLevelMin);
+        }
+        if (filters.metersAboveSeaLevelMax) {
+            f.metersAboveSeaLevel = f.metersAboveSeaLevel || {};
+            f.metersAboveSeaLevel.lte = Number(filters.metersAboveSeaLevelMax);
+        }
+        if (filters.agglomerationMin) {
+            f.agglomeration = f.agglomeration || {};
+            f.agglomeration.gte = Number(filters.agglomerationMin);
+        }
+        if (filters.agglomerationMax) {
+            f.agglomeration = f.agglomeration || {};
+            f.agglomeration.lte = Number(filters.agglomerationMax);
         }
         return Object.keys(f).length > 0 ? f : null;
     };

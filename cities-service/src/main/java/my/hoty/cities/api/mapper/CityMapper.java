@@ -1,7 +1,9 @@
 package my.hoty.cities.api.mapper;
 
 import my.hoty.cities.api.dto.*;
-import my.hoty.cities.domain.*;
+import my.hoty.cities.domain.City;
+import my.hoty.cities.domain.Coordinates;
+import my.hoty.cities.domain.Human;
 
 import java.util.Date;
 
@@ -19,29 +21,29 @@ public class CityMapper {
 
     public static City toEntity(CityCreateDto d) {
         City c = new City();
-        c.setName(d.name());
-        c.setCoordinates(toEntity(d.coordinates()));
+        c.setName(d.getName());
+        c.setCoordinates(toEntity(d.getCoordinates()));
         c.setCreationDate(new Date());
-        c.setArea(d.area());
-        c.setPopulation(d.population());
-        c.setMetersAboveSeaLevel(d.metersAboveSeaLevel());
-        c.setTelephoneCode(d.telephoneCode());
-        c.setAgglomeration(d.agglomeration());
-        c.setGovernment(d.government());
-        c.setGovernor(toEntity(d.governor()));
+        c.setArea(d.getArea());
+        c.setPopulation(d.getPopulation());
+        c.setMetersAboveSeaLevel(d.getMetersAboveSeaLevel());
+        c.setTelephoneCode(d.getTelephoneCode());
+        c.setAgglomeration(d.getAgglomeration());
+        c.setGovernment(d.getGovernment());
+        c.setGovernor(toEntity(d.getGovernor()));
         return c;
     }
 
     public static void applyUpdate(City c, CityUpdateDto d) {
-        if (d.name() != null) c.setName(d.name());
-        if (d.coordinates() != null) c.setCoordinates(toEntity(d.coordinates()));
-        c.setArea(d.area());
-        c.setPopulation(d.population());
-        if (d.metersAboveSeaLevel() != null) c.setMetersAboveSeaLevel(d.metersAboveSeaLevel());
-        c.setTelephoneCode(d.telephoneCode());
-        if (d.agglomeration() != null) c.setAgglomeration(d.agglomeration());
-        if (d.government() != null) c.setGovernment(d.government());
-        if (d.governor() != null) c.setGovernor(toEntity(d.governor()));
+        if (d.getName() != null) c.setName(d.getName());
+        if (d.getCoordinates() != null) c.setCoordinates(toEntity(d.getCoordinates()));
+        c.setArea(d.getArea());
+        c.setPopulation(d.getPopulation());
+        if (d.getMetersAboveSeaLevel() != null) c.setMetersAboveSeaLevel(d.getMetersAboveSeaLevel());
+        c.setTelephoneCode(d.getTelephoneCode());
+        if (d.getAgglomeration() != null) c.setAgglomeration(d.getAgglomeration());
+        if (d.getGovernment() != null) c.setGovernment(d.getGovernment());
+        if (d.getGovernor() != null) c.setGovernor(toEntity(d.getGovernor()));
     }
 
     private static CoordinatesDto toDto(Coordinates c) {
@@ -57,15 +59,15 @@ public class CityMapper {
     private static Coordinates toEntity(CoordinatesDto dto) {
         if (dto == null) return null;
         Coordinates c = new Coordinates();
-        c.setX(dto.x());
-        c.setY(dto.y());
+        c.setX(dto.getX());
+        c.setY(dto.getY());
         return c;
     }
 
     private static Human toEntity(HumanDto dto) {
         if (dto == null) return null;
         Human c = new Human();
-        c.setName(dto.name());
+        c.setName(dto.getName());
         return c;
     }
 }
